@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.1] - 2026-12-30
+
+### Changed
+
+- Updated SkiaSharp to 4.159.0 (#91) and Microsoft.WindowsAppSDK to 2.7.2 (#93). Builds use Microsoft.Windows.SDK.BuildTools 10.0.28000.3231 (#94).
+
 ## [1.13.0] - 2026-12-10
 
 ### Added
