@@ -38,7 +38,12 @@ namespace Flowery.Controls
                 _loadAttempted = true;
                 try
                 {
-                    _ = Type.GetType("Flowery.Win2D.DaisyWin2DModuleInitializer, Flowery.WinUI.Win2D");
+                    // Finding the type loads the assembly but does not run its module initializer, which registers the factory.
+                    var initializer = Type.GetType("Flowery.Win2D.DaisyWin2DModuleInitializer, Flowery.WinUI.Win2D");
+                    if (initializer is not null)
+                    {
+                        System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(initializer.Module.ModuleHandle);
+                    }
                 }
                 catch
                 {

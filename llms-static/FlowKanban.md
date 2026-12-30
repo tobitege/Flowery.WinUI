@@ -597,8 +597,8 @@ manager.CreateDefaultBoard();
 
 // Add some tasks
 var backlog = manager.FindColumnByTitle("To Do");
-manager.AddTask(backlog, "Implement auth", "OAuth2 integration", DaisyPalette.Primary);
-manager.AddTask(backlog, "Write tests", null, DaisyPalette.Info);
+manager.AddTask(backlog, "Implement auth", "OAuth2 integration", DaisyColor.Primary);
+manager.AddTask(backlog, "Write tests", null, DaisyColor.Info);
 
 // Move a task
 var inProgress = manager.FindColumnByTitle("In Progress");
