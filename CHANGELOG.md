@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.13.2] - 2026-12-30
+
+### Added
+
+- The `Flowery.WinUI.Kanban` and `Flowery.WinUI.Win2D` packages contain a readme with their setup, which nuget.org shows on the package page.
+
+### Fixed
+
+- `DaisyMask` clips the variants Heart, Hexagon, Diamond and Triangle to their shape as soon as the app references `Flowery.WinUI.Win2D`. The core library loaded the package but never ran the module initializer that registers the shapes, so an app that did not call the package itself showed plain rectangles.
+- The Kanban documentation names the color enum of `FlowKanbanManager.AddTask` correctly: `DaisyColor`.
+
 ## [1.13.1] - 2026-12-30
 
 ### Changed

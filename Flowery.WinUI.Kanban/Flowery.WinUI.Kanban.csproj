@@ -14,10 +14,12 @@
     <PackageId>Flowery.WinUI.Kanban</PackageId>
     <Description>Native WinUI 3 Kanban controls for Flowery.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
     <ProjectReference Include="..\Flowery.WinUI\Flowery.WinUI.csproj" />
     <EmbeddedResource Include="Localization\*.json" LogicalName="$(AssemblyName).Localization.%(Filename)%(Extension)" />
     <Compile Remove="$(MSBuildProjectDirectory)\..\GlobalUsings.cs" />

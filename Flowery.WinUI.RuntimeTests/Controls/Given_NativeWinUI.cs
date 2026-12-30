@@ -101,6 +101,29 @@ namespace Flowery.WinUI.RuntimeTests.Controls
         }
 
         [TestMethod]
+        public async Task When_Win2DPackageIsReferenced_MasksUseItWithoutSetup()
+        {
+            foreach (var variant in new[] { DaisyMaskVariant.Heart, DaisyMaskVariant.Hexagon, DaisyMaskVariant.Triangle, DaisyMaskVariant.Diamond })
+            {
+                var mask = new DaisyMask { Variant = variant, Width = 120, Height = 80 };
+                RuntimeTestHelpers.AttachToHost(mask);
+                try
+                {
+                    await RuntimeTestHelpers.EnsureLoadedAsync(mask);
+                    await FlushDispatcherAsync(mask.DispatcherQueue);
+                    Assert.IsInstanceOfType<Grid>(mask.Content);
+                    Assert.IsInstanceOfType<Border>(((Grid)mask.Content).Children[0]);
+                    var clip = ElementCompositionPreview.GetElementVisual(((Grid)mask.Content).Children[0]).Clip;
+                    Assert.IsInstanceOfType<CompositionGeometricClip>(clip, $"{variant} is not clipped to its Win2D shape.");
+                }
+                finally
+                {
+                    RuntimeTestHelpers.GetHostPanel().Children.Clear();
+                }
+            }
+        }
+
+        [TestMethod]
         public async Task When_Win2DMaskGeometryCreated_NativeCompositionUsesItsPath()
         {
             var host = new Canvas { Width = 120, Height = 80 };

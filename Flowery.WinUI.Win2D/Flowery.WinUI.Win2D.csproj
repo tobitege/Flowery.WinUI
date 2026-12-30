@@ -10,10 +10,12 @@
     <PackageId>Flowery.WinUI.Win2D</PackageId>
     <Description>Native Win2D effects for Flowery WinUI 3 controls.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
     <ProjectReference Include="..\Flowery.WinUI\Flowery.WinUI.csproj" />
     <PackageReference Include="Microsoft.Graphics.Win2D" />
   </ItemGroup>
